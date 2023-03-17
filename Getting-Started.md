@@ -1,7 +1,7 @@
 # Install Requirements
 To run our tools and libraries to their full potential you must meet these requirements:
 
-## Own a CFW 3DS model
+## Own a CFW 3DS
 
 To run homebrew software on your Nintendo 3DS, you'll need to modify its firmware to bypass executable verification. New ways to modify the system are always in development, but you can follow these latest [guides](https://3ds.hacks.guide/). You will especially need the "Homebrew Launcher" application, which lets you run and debug your software (packaged in `.3dsx` executable files).
 
