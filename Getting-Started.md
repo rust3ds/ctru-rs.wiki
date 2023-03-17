@@ -42,6 +42,6 @@ Phew, it's over! You can now start writing some real code! There are many ways t
 
 ## Get to know it
 
-If you are unsure on what to do now, or simply want to see what the console is capable of, you can run try the included [examples](https://github.com/rust3ds/ctru-rs/tree/master/ctru-rs/examples).
+If you don’t feel ready to start your own project, or simply want to see what the console is capable of, you can try the included [examples](https://github.com/rust3ds/ctru-rs/tree/master/ctru-rs/examples).
 
 Happy coding! 👋 🦀
