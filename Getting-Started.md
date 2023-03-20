@@ -38,7 +38,7 @@ We are finally out of the C realm, and can continue our safe journey into Rust p
 Phew, it's over! You can now start writing some real code! There are many ways to start, and it all depends on your objective. In general, the process is the same as writing any other Rust project: simply `cargo new <project-name>` and go! However, there are a few things to note:
 - All building, testing and running will have to be done via [cargo-3ds](https://github.com/rust3ds/cargo-3ds) (go look at it's [README](https://github.com/rust3ds/cargo-3ds#readme) to learn how it works).
 - To use all system-specific functionality and the Rust `std` you'll have to depend on `ctru-rs`. There are ways to get those working by yourself, but for the sake of this guide you should just add `ctru-rs` to your dependency list (there is a lot of great stuff here!).
-- Even when using `ctru-rs`, modules such as `std::process` and `std::thread` (plus most third party crates) simply WILL NOT WORK because of how the OS operates. You can read more about that in [Unsupported Functionality].
+- Even when using `ctru-rs`, modules such as `std::process` and `std::thread` (plus most third party crates) may not work (or work differently than originally intended) because of how the OS operates. You can read more about that in [Unsupported Functionality].
 
 ## Get to know it
 
