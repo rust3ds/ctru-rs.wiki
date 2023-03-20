@@ -5,7 +5,7 @@ In this section are listed modules from the standard Rust libraries which result
 ## `std::process`
 
 The `std::process` module is unsupported in its entirety. Due to how the system works, userland applications are completely incapable of spawning or managing processes. In Horizon OS, the concept of parent/child processes doesn’t exist, and all processes (which mainly address system-specific functionality) are all managed directly by the firmware.
-However, `std::env` (and environmental variables in general) are functional for compatibility purposes. Beware of external crates and libraries which require access to processes.
+However, `std::env` (and environmental variables in general) is available for compatibility purposes. Beware of external crates and libraries which require access to processes.
 
 # Structural Differences
 
