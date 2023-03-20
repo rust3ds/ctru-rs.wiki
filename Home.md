@@ -5,4 +5,4 @@ Here you can find guides and explanations on how to start using `ctru-rs` in con
 # Sections 📖 
 - [Getting Started](https://github.com/rust3ds/ctru-rs/wiki/Getting-Started)
 - [Guides](https://github.com/rust3ds/ctru-rs/wiki/Guides)
-- [Unsupported Functionality](https://github.com/rust3ds/ctru-rs/wiki/Unsupported-Functionality)
+- [System Flaws](https://github.com/rust3ds/ctru-rs/wiki/System-Flaws)
