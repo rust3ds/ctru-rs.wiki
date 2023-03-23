@@ -4,8 +4,8 @@ In this section are listed modules and general functionality *completely* unusab
 
 ## `std::process`
 
-The `std::process` module is unsupported in its entirety. Due to how the system works, userland applications are completely incapable of spawning or managing processes. In Horizon OS, the concept of parent/child processes doesn’t exist, and all processes (which mainly address system-specific functionality) are managed directly by the firmware.
-However, `std::env` (and environmental variables in general) is available for compatibility purposes. Beware of external crates and libraries which require access to processes.
+The [`std::process`](https://doc.rust-lang.org/stable/std/process) module is unsupported in its entirety. Due to how the system works, userland applications are completely incapable of spawning or managing processes. In Horizon OS (the 3DS' operating system), the concept of parent/child processes doesn’t exist since all processes (which mainly address system-specific functionality) are managed directly by the firmware.
+However, [`std::env`](https://doc.rust-lang.org/std/env) is available for compatibility purposes even though, since environment variables are not passed from process to process, you will have to manually set them via [`std::env::set_var`](https://doc.rust-lang.org/std/env/fn.set_var.html). Beware of external crates and libraries which require access to processes.
 
 # Structural Differences
 
@@ -13,7 +13,7 @@ In this section are listed quirks of the 3DS systems which cause abnormal behavi
 
 ## Cooperative threading and `std::thread`
 
-Horizon OS (the 3DS' operating system) uses a "cooperative" threading model, unlike modern operating systems (Windows, MacOS, Linux etc.) which use the "preemptive" model. This means that you need to *explicitly* tell every thread spawned when to stop (called "yielding") and let other threads run (in the preemptive model, threads simply stop after some time and wait for other code to run). Simply put, cooperative threads work exactly how the `async/await` logic works, in which the developer has to explicitly tell the task to `.await` some data. For cooperative threads using `std`, this is done via [`std::thread::yield_now`](https://doc.rust-lang.org/std/thread/fn.yield_now.html) or via internal waits in functions like [`Mutex::lock`](https://doc.rust-lang.org/std/sync/struct.Mutex.html#method.lock).
+Horizon OS uses a "cooperative" threading model, unlike modern operating systems (Windows, MacOS, Linux etc.) which use the "preemptive" model. This means that you need to *explicitly* tell every thread spawned when to stop (called "yielding") and let other threads run (in the preemptive model, threads simply stop after some time and wait for other code to run). Simply put, cooperative threads work exactly how the `async/await` logic works, in which the developer has to explicitly tell the task to `.await` some data. For cooperative threads using `std`, this is done via [`std::thread::yield_now`](https://doc.rust-lang.org/std/thread/fn.yield_now.html) or via internal waits in functions like [`Mutex::lock`](https://doc.rust-lang.org/std/sync/struct.Mutex.html#method.lock).
 
 Luckily, Rust's `std` is runtime-agnostic, which means that both cooperative and preemptive multi-threaded code can be written with it. However, because of the prevalent use of the preemptive model in modern operating systems, nearly every library (and developer!) expects threads to run "by themselves". On a cooperative runtime this can cause some dangerous behaviour.
 
