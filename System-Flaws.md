@@ -54,4 +54,6 @@ Horizon OS lets the developer give some additional information when spawning a t
 
 ***
 
-In general, you should keep in mind this great difference when building a multi-threaded application for the 3DS. We suggest you to learn how to use cooperative threads before writing a multi-threaded app. Regardless, other options are available, like the possibility to use an `async` runtime like [Tokyo](https://github.com/tokio-rs/tokio) instead of system threads.
+In general, you should keep in mind this great difference when building a multi-threaded application for the 3DS. We suggest you to learn how to use cooperative threads before writing a multi-threaded app. You can also have a look at [this page](https://www.3dbrew.org/wiki/Multi-threading) to see some documentation on how things work under-the-hood.
+
+Regardless, other options are available, like the possibility to use an `async` runtime like [Tokyo](https://github.com/tokio-rs/tokio) instead of system threads.
