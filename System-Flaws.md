@@ -7,6 +7,10 @@ In this section are listed modules and general functionality *completely* unusab
 The [`std::process`](https://doc.rust-lang.org/stable/std/process) module is unsupported in its entirety. Due to how the system works, userland applications are completely incapable of spawning or managing processes. In Horizon OS (the 3DS' operating system), the concept of parent/child processes doesn’t exist since all processes (which mainly address system-specific functionality) are managed directly by the firmware.
 However, [`std::env`](https://doc.rust-lang.org/std/env) is available for compatibility purposes even though, since environment variables are not passed from process to process, you will have to manually set them via [`std::env::set_var`](https://doc.rust-lang.org/std/env/fn.set_var.html). Beware of external crates and libraries which require access to processes.
 
+## `backtrace-rs`
+
+Runtime stack traces aren't (and probably will never be) supported. Consider using `gdb` instead. You can read a guide to setup `rust-gdb` in our [guides](https://github.com/rust3ds/ctru-rs/wiki/Guides#debugging-using-rust-gdb).
+
 # Structural Differences
 
 In this section are listed quirks of the 3DS systems which cause abnormal behaviour in standard use cases. Some of these may completely change the way you should look at development on this system, even though APIs may be left unchanged.
