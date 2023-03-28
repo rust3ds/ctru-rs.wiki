@@ -27,7 +27,7 @@ On your console, follow these steps:
 
 Now, on your computer:
 1. Run your application in `debug` mode (you can do this remotely using `cargo 3ds run`)
-2. If the console received the binary, it should now be waiting in a black screen.
+2. Once you run the program, the console should start waiting in a black screen.
 3. Locate the built `.elf` file (you can find it in the `target` folder, usually at `target/armv6k-nintendo-3ds/debug/<app-name>.elf`)
 
 With the file at hand, you can run this simple command:
