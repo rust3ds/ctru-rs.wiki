@@ -13,7 +13,7 @@ This runs the tests directly on the console using `3dslink` (you can specify `--
 
 The testing framework is incredibly raw, but that's to be expected, since the official Rust tools are made to be run on the host system and not in cross-compilation.
 
-# Debugging using `rust-gdb`
+# Debugging using `gdb`
 
 Thanks to Luma3DS, the most modern CFW around, we can debug programs in real time with `gdb`. To do so you will need to install `gdb` on your host computer and acquire the `rust-gdb` script (it comes with your Rust installation).
 
@@ -41,4 +41,8 @@ With this you should find yourself in the normal `gdb` CLI. If you want to conne
 (gdb) target remote <ip-address>:<port>
 ```
 
-And you're in! You can now use breakpoints, read memory, step or continue through the program as in normal `gdb`. Thanks to `rust-gdb`, you'll even have pretty notation for Rust types. Happy debugging!
+And you're in! You can now use breakpoints, read memory, step or continue through the program as in normal `gdb`. Thanks to `rust-gdb`, you'll even have pretty notation for Rust types.
+
+Sometimes, however, you’ll need to have support for the custom OS ABI, which is only available in the `arm-none-eabi-gdb` included with `devkitARM`. You can run that instead of `rust-gdb` if you find yourself in tricky situations.
+
+Happy debugging!
