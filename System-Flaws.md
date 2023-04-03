@@ -51,7 +51,7 @@ Without any sort of yielding, the loop inside `child_thread` will permanently lo
 
 ### Thread Priority and CPU Affinity
 
-Horizon OS lets the developer give some additional information when spawning a thread to manage it in the best possible way. This info is given with the help of 2 parameters:
+Horizon OS lets the developer give some additional information when spawning a thread to manage it in the best possible way. This info is given in the form of 2 parameters:
 
 - Priority: available threads with higher priority will run before threads with lower priority.
 - CPU Affinity: which CPU core to run the thread on. By default new threads will run on core #1 but, depending on the console's model, you can have up to 3 available cores to run threads on.
@@ -60,4 +60,4 @@ Horizon OS lets the developer give some additional information when spawning a t
 
 In general, you should keep in mind this great difference when building a multi-threaded application for the 3DS. We suggest you to learn how to use cooperative threads before writing a multi-threaded app. You can also have a look at [this page](https://www.3dbrew.org/wiki/Multi-threading) to see some documentation on how things work under-the-hood.
 
-Regardless, other options are available, like the possibility to use an `async` runtime like [Tokyo](https://github.com/tokio-rs/tokio) instead of system threads.
+Regardless, other options are available, such as the possibility to use an `async` runtime like [Tokyo](https://github.com/tokio-rs/tokio) instead of system threads.
