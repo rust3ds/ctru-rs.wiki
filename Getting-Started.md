@@ -25,20 +25,22 @@ This section is unnecessary for people who already use the `devkitARM` toolchain
 
 This may be a hard step to follow (especially if you're not used to using the command line) but it's absolutely needed to get our tools up and running. Restart your terminal emulator and check whether the environment variables `DEVKITPRO` and `DEVKITARM` are properly set. Also, check if `$DEVKITPRO/tools/bin` and `$DEVKITARM/bin` are visible in the `PATH`. If not, set them manually.
 
-## Install the rust3ds tools
+## Install the Rust3DS tools
 
 We are finally out of the C realm, and can continue our safe journey into Rust programming.
 
 ### Install [cargo-3ds](https://github.com/rust3ds/cargo-3ds)
 
-[cargo-3ds](https://github.com/rust3ds/cargo-3ds) is our custom made [cargo](https://doc.rust-lang.org/stable/cargo/) extension to build and test 3DS executable files. You can install the latest stable version on [crates.io](https://crates.io) by running `cargo install cargo-3ds` or install the bleeding edge version by running `cargo install --git https://github.com/rust3ds/cargo-3ds`.
+[cargo-3ds](https://github.com/rust3ds/cargo-3ds) is our custom made [cargo](https://doc.rust-lang.org/stable/cargo/) extension to build and test 3DS executable files. You can install the latest stable version on [crates.io](https://crates.io/crates/cargo-3ds) by running `cargo install cargo-3ds`.
 
 # Start developing
 
-Phew, it's over! You can now start writing some real code! There are many ways to start, and it all depends on your objective. In general, the process is the same as writing any other Rust project: simply `cargo new <project-name>` and go! However, there are a few things to note:
-- All building, testing and running will have to be done via [cargo-3ds](https://github.com/rust3ds/cargo-3ds) (go look at it's [README](https://github.com/rust3ds/cargo-3ds#readme) to learn how it works).
-- To use all system-specific functionality and the Rust `std` you'll have to depend on `ctru-rs`. There are ways to get those working by yourself, but for the sake of this guide you should just add `ctru-rs` to your dependency list (there is a lot of great stuff here!).
-- Even when using `ctru-rs`, modules such as `std::process` and `std::thread` (plus most third party crates) may not work (or work differently than originally intended) because of how the OS operates. You can read more about that in [System Flaws](https://github.com/rust3ds/ctru-rs/wiki/System-Flaws).
+Phew, it's over! You can now start writing some real code! There are many ways to start, and it all depends on your objective. It's possible to use [`cargo-3ds`](https://github.com/rust3ds/cargo-3ds) to create a new project already prepared with the tools you'll need. Simply do `cargo 3ds new <project-name>` and get coding!
+
+There are some very important things to note:
+- Even though building, running and testing can be done via standard `cargo` commands, we suggest you look into using [`cargo-3ds`](https://github.com/rust3ds/cargo-3ds) to speedup most of the workflow (go look at its [README](https://github.com/rust3ds/cargo-3ds#readme) to learn how it works).
+- To use all system-specific functionality and the Rust `std` you'll have to depend on `ctru-rs`. There are ways to get those working by yourself, but for the sake of this guide you should just base your work on `ctru-rs` (there is a lot of great stuff here!).
+- Even while using `ctru-rs`, modules such as `std::process` and `std::thread` (plus most third party crates) may not work (or work differently than originally intended) because of how the OS operates. You can read more about that in [System Flaws](https://github.com/rust3ds/ctru-rs/wiki/System-Flaws).
 
 ## Get to know it
 
