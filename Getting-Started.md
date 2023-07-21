@@ -1,9 +1,14 @@
 # Install Requirements
 To run our tools and libraries to their full potential you must meet these requirements:
 
-## Own a CFW 3DS
+## Running apps
+### Custom firmware (CFW) 3DS
 
 To run homebrew software on your Nintendo 3DS, you'll need to modify its firmware to bypass executable verification. New ways to modify the system are always in development, but you can follow these latest [guides](https://3ds.hacks.guide/). You will especially need the "Homebrew Launcher" application, which lets you run and debug your software (packaged in `.3dsx` executable files).
+
+### Emulation
+
+You can also run 3DS homebrew using an emulator, for faster iteration while developing, or if you don't have / don't want to hack a 3DS. [Citra](https://citra-emu.org) is probably the best and most popular option for emulation. Note that there might be some differences / limitations compared to running on real hardware, so you should always test your code on a real device if possible.
 
 ## Install the Rust programming language
 
