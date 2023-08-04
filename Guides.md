@@ -46,3 +46,33 @@ And you're in! You can now use breakpoints, read memory, step or continue throug
 Sometimes, however, you’ll need to have support for the custom OS ABI, which is only available in the `arm-none-eabi-gdb` included with `devkitARM`. You can run that instead of `rust-gdb` if you find yourself in tricky situations.
 
 Happy debugging!
+
+# Setting up `rust-analyzer`
+
+[`rust-analyzer`](https://rust-analyzer.github.io/) is a language server for Rust, with tons of useful features like autocomplete, documentation hovers, and more. If you're not already using it, check out the "Quick Start" on their homepage to install and set it up.
+
+Even though it normally works great with the default configuration, the rust3ds toolchain has some extra requirements to make it work with projects built for the 3DS. For the best experience, you'll need to set some configuration. For example, when using with VSCode, you might have something like this:
+
+```jsonc
+{
+    // Use cargo-3ds to drive "check on save". This avoids cache thrashing when alternating 
+    // between rust-analyzer and running cargo-3ds from the command line
+    "rust-analyzer.check.overrideCommand": [
+      "cargo",
+      "3ds",
+      // or "clippy" if you want to use clippy
+      "check",
+      "--message-format=json-diagnostic-rendered-ansi",
+    ],
+    // even with overrideCommand, this is still needed for build scripts to work properly:
+    "rust-analyzer.cargo.target": "armv6k-nintendo-3ds",
+    "rust-analyzer.server.extraEnv": {
+      // Adjust as needed to point to your installation of devkitPro:
+      "DEVKITPRO": "/opt/devkitpro",
+      "DEVKITARM": "/opt/devkitpro/devkitARM",
+      // This should be the same as your usual $PATH, but with devkitPro paths added to the beginning.
+      // Might not be necessary if you already added these to your host $PATH.
+      "PATH": "/opt/devkitpro/devkitARM/bin:/opt/devkitpro/tools/bin:/usr/local/bin:/usr/local/sbin:/usr/sbin:/usr/bin:/sbin:/bin",
+    },
+}
+```
