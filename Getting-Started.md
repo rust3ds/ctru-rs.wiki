@@ -38,6 +38,10 @@ We are finally out of the C realm, and can continue our safe journey into Rust p
 
 [cargo-3ds](https://github.com/rust3ds/cargo-3ds) is our custom made [cargo](https://doc.rust-lang.org/stable/cargo/) extension to build and test 3DS executable files. You can install the latest stable version on [crates.io](https://crates.io/crates/cargo-3ds) by running `cargo install cargo-3ds`.
 
+### Install LLVM for `bindgen`
+
+Rust3DS `-sys` libraries use `bindgen` at build time to generate bindings to devkitPro APIs, which in turn uses LLVM to parse C headers. For this to work correctly bindgen needs some version of LLVM installed — see [their documentation](https://rust-lang.github.io/rust-bindgen/requirements.html) for detailed installation instructions.
+
 # Start developing
 
 Phew, it's over! You can now start writing some real code! There are many ways to start, and it all depends on your objective. It's possible to use [`cargo-3ds`](https://github.com/rust3ds/cargo-3ds) to create a new project already prepared with the tools you'll need. Simply do `cargo 3ds new <project-name>` and get coding!
