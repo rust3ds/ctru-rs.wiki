@@ -4,11 +4,11 @@ To run our tools and libraries to their full potential you must meet these requi
 ## Running apps
 ### Custom firmware (CFW) 3DS
 
-To run homebrew software on your Nintendo 3DS, you'll need to modify its firmware to bypass executable verification. New ways to modify the system are always in development, but you can follow these latest [guides](https://3ds.hacks.guide/). You will especially need the "Homebrew Launcher" application, which lets you run and debug your software (packaged in `.3dsx` executable files).
+To run homebrew software on your Nintendo 3DS, you will need to modify the console's firmware. You will especially need the "Homebrew Launcher" application, which lets you run and debug your software (packaged in `.3dsx` executable files).
 
 ### Emulation
 
-You can also run 3DS homebrew using an emulator, for faster iteration while developing, or if you don't have / don't want to hack a 3DS. [Citra](https://citra-emu.org) is probably the best and most popular option for emulation. Note that there might be some differences / limitations compared to running on real hardware, so you should always test your code on a real device if possible.
+You can also run 3DS homebrew using an emulator, for faster iteration while developing, or if you don't have / don't want to hack a 3DS. Note that there might be some differences / limitations compared to running on real hardware, so you should always test your code on a real device if possible.
 
 ## Install the Rust programming language
 
@@ -16,7 +16,7 @@ Follow this [guide](https://www.rust-lang.org/learn/get-started) to install the 
 
 ## Install the `devkitARM` toolchain
 
-This section is unnecessary for people who already use the `devkitARM` toolchain to develop homebrew. If it's your first time using it, follow the next instruction, otherwise, skip to the next main paragraph.
+This section is unnecessary for people who already use the `devkitARM` toolchain to develop homebrew. If it's your first time using it, follow the next instruction, otherwise, skip to the [next main paragraph](https://github.com/rust3ds/ctru-rs/wiki/Getting-Started/_edit#start-developing).
 
 ### Get `dkp-pacman`
 
@@ -44,7 +44,7 @@ Rust3DS `-sys` libraries use `bindgen` at build time to generate bindings to dev
 
 # Start developing
 
-Phew, it's over! You can now start writing some real code! There are many ways to start, and it all depends on your objective. It's possible to use [`cargo-3ds`](https://github.com/rust3ds/cargo-3ds) to create a new project already prepared with the tools you'll need. Simply do `cargo 3ds new <project-name>` and get coding!
+You can now start writing some real code! There are many ways to start depending on your objective. It's possible to use [`cargo-3ds`](https://github.com/rust3ds/cargo-3ds) to create a new project already prepared with the tools you'll need. Simply do `cargo 3ds new <project-name>` and get coding!
 
 There are some very important things to note:
 - Even though building, running and testing can be done via standard `cargo` commands, we suggest you look into using [`cargo-3ds`](https://github.com/rust3ds/cargo-3ds) to speedup most of the workflow (go look at its [README](https://github.com/rust3ds/cargo-3ds#readme) to learn how it works).
