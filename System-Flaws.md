@@ -17,7 +17,7 @@ In this section are listed quirks of the 3DS systems which cause abnormal behavi
 
 ## Cooperative threading and `std::thread`
 
-Horizon OS uses a "cooperative" threading model, unlike modern operating systems (Windows, MacOS, Linux etc.) which use the "preemptive" model. This means that you need to *explicitly* tell every thread spawned when to stop (called "yielding") and let other threads run (in the preemptive model, threads simply stop after some time and wait for other code to run). Simply put, cooperative threads work exactly how the `async/await` logic works, in which the developer has to explicitly tell the task to `.await` some data. For cooperative threads using `std`, this is done via [`std::thread::sleep`](https://doc.rust-lang.org/std/thread/fn.sleep.html) or via internal waits in functions like [`Mutex::lock`](https://doc.rust-lang.org/std/sync/struct.Mutex.html#method.lock).
+Horizon OS uses a "cooperative" threading model (`SCHED_FIFO` in scheduler terms), unlike modern operating systems (Windows, MacOS, Linux etc.) which use the "preemptive" model (`SCHED_OTHER`). This means that you need to *explicitly* tell every thread spawned when to stop (called "yielding") and let other threads run (in the preemptive model, threads simply stop after some time and wait for other code to run). Simply put, cooperative threads work exactly how the `async/await` logic works, in which the developer has to explicitly tell the task to `.await` some data. For cooperative threads using `std`, this is done via [`std::thread::sleep`](https://doc.rust-lang.org/std/thread/fn.sleep.html), [`std::thread::yield_now`](https://doc.rust-lang.org/std/thread/fn.yield_now.html), or via internal waits in functions like [`Mutex::lock`](https://doc.rust-lang.org/std/sync/struct.Mutex.html#method.lock).
 
 Luckily, Rust's `std` is runtime-agnostic, which means that both cooperative and preemptive multi-threaded code can be written with it. However, because of the prevalent use of the preemptive model in modern operating systems, nearly every library (and developer!) expects threads to run "by themselves". On a cooperative runtime this can cause some dangerous behaviour.
 
@@ -35,7 +35,7 @@ let child_thread = thread::spawn(move || {
 let res = child_thread.join(); // We join the child thread with `main` after finishing the work
 ```
 
-This looks nice and clean. If you have worked with threads before, you probably expect that `child_thread` and the `main` thread will run concurrently. On a Nintendo 3DS, sadly, that wouldn't be true. Since the developer never told `child_thread` when to stop/wait, this code would instead run in order (first all of `child_thread`'s work and then the work in `main`).
+This looks nice and clean. If you have worked with threads before, you probably expect that `child_thread` and the `main` thread will run concurrently. On a Nintendo 3DS, sadly, that wouldn't be true. Since the developer never told `child_thread` when to stop/wait, this code would instead run in order (first all of `main`'s work and then the work in `child_thread`, since main started first for the `FIFO` scheduling).
 
 Even worse, a situation like this could happen:
 
