@@ -16,7 +16,7 @@ Follow this [guide](https://www.rust-lang.org/learn/get-started) to install the 
 
 ## Install the `devkitARM` toolchain
 
-This section is unnecessary for people who already use the `devkitARM` toolchain to develop homebrew. If it's your first time using it, follow the next instruction, otherwise, skip to the [next main paragraph](https://github.com/rust3ds/ctru-rs/wiki/Getting-Started/_edit#start-developing).
+This section is unnecessary for people who already use the `devkitARM` toolchain to develop homebrew. If it's your first time using it, follow the next instruction, otherwise, skip to the [next main paragraph](https://github.com/rust3ds/ctru-rs/wiki/Getting-Started#start-developing).
 
 ### Get `dkp-pacman`
 
