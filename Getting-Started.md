@@ -1,5 +1,7 @@
 # Install Requirements
-To run our tools and libraries to their full potential you must meet these requirements:
+Below is written an extensive guide on how to setup the necessary tools and equipment to develop with the Rust3DS toolchain.
+
+If you are looking for a less-hassle solution, you might prefer using prebuilt dev-containers, such as the official [`devkitARM` container](https://hub.docker.com/r/devkitpro/devkitarm), which includes the base toolchain for C development, or even community made containers already configured to be used with Rust3DS, like [nandolawson's](https://hub.docker.com/r/nandolawson/rust-3ds). Keep in mind that these solutions are NOT affiliated with the `rust3ds` org.
 
 ## Running apps
 ### Custom firmware (CFW) 3DS
